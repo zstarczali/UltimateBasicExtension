@@ -63,6 +63,17 @@
             "1": { "name": "support.function.c64.output.ub" },
             "2": { "name": "keyword.other.using.ub" }
           }
+        },
+        {
+          "match": "(?i)\\b(upic)\\s+(load|on|show|off)\\b",
+          "captures": {
+            "1": { "name": "support.function.c64.u64.ub" },
+            "2": { "name": "constant.language.c64.modifier.ub" }
+          }
+        },
+        {
+          "name": "support.function.builtin.u64.ub",
+          "match": "(?i)\\bupic(?=\\s*\\(\\s*\\))"
         }
       ]
     },
@@ -153,7 +164,7 @@
       "patterns": [
         {
           "name": "keyword.other.declaration.ub",
-          "match": "(?i)\\b(var|dim|const)\\b"
+          "match": "(?i)\\b(var|let|dim|const)\\b"
         },
         {
           "name": "keyword.other.include.ub",

@@ -3,6 +3,15 @@
 All notable changes to the Ultimate Basic extension are listed here. The compiler versions in brackets
 (e.g. *UB 1.6.3*) are the Ultimate Basic releases whose language elements the extension follows.
 
+## [0.4.6] — 2026-12-19
+
+*UB 1.6.9 – 1.7.0*: `let` and UPIC pictures.
+
+### Added
+- `upic load` / `upic on` / `upic show` / `upic off` and `upic()` are highlighted; a variable named `upic` is not.
+- Snippets `upic` (a whole viewer program), `upicload`, `upicon`, `upicshow`, `upicoff`.
+- `let` is highlighted like `var`, with a snippet.
+
 ## [0.4.5] — 2026-11-13
 
 *UB 1.6.7*.

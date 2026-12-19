@@ -130,6 +130,8 @@ Access via `Ctrl+Shift+P` → `Ultimate Basic: ...` or by **right-clicking** a `
 | `rndf`, `printusing`, `optbp` | floating-point `RND` (0 ≤ x < 1), `PRINT USING "###.##"; x`, `option basic print` — 1.6.6 |
 | `optstr` | `option strings n, m` — string variable / string-array element capacity |
 | `palette`, `palettec`, `palettergb`, `palettereset` | Ultimate 64 palette: from a `.vpl` / `.gpl` / `.act` file, one colour `$RRGGBB`, one colour from `r, g, b`, back to the menu's palette — 1.6.7 |
+| `let` | another spelling of `var` — 1.6.9 |
+| `upic`, `upicload`, `upicon`, `upicshow`, `upicoff` | UPIC picture (320×200, 16 colours on every pixel) on a C64 Ultimate at 64 MHz: whole program, single commands — 1.7.0 |
 | `typeq`, `typefield`, `substruct` | QBasic `TYPE … END TYPE` (defaults, `STRING * n`), struct field with default, `SUB s(p AS TName)` struct parameter |
 | `break`, `conti` | exit loop / skip to next iteration |
 | `label`, `goto` | label definition / jump |
