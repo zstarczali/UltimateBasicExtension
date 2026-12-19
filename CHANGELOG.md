@@ -3,6 +3,11 @@
 All notable changes to the Ultimate Basic extension are listed here. The compiler versions in brackets
 (e.g. *UB 1.6.3*) are the Ultimate Basic releases whose language elements the extension follows.
 
+## [0.4.7] — 2026-12-19
+
+*UB 1.7.0*: checked against the released 1.7.0 compiler (tag `1.7.0`); every keyword and built-in function it
+knows is highlighted. No language changes since 0.4.6.
+
 ## [0.4.6] — 2026-12-19
 
 *UB 1.6.9 – 1.7.0*: `let` and UPIC pictures.
