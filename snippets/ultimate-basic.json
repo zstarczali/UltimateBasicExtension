@@ -4,6 +4,11 @@
     "body": ["var ${1:name} = ${2:0}"],
     "description": "Declare an 8-bit integer variable"
   },
+  "LET declaration": {
+    "prefix": "let",
+    "body": ["let ${1:name} = ${2:0}"],
+    "description": "Another spelling of var: declares a variable, or assigns when the name exists — UB 1.6.9"
+  },
   "Word variable": {
     "prefix": "varw",
     "body": ["var ${1:name}: word = ${2:$0000}"],
@@ -849,6 +854,53 @@
     "prefix": "palettereset",
     "body": ["palette reset"],
     "description": "Ultimate 64 / C64U: back to the palette of the Ultimate menu — UB 1.6.7"
+  },
+  "UPIC picture program (C64 Ultimate)": {
+    "prefix": "upic",
+    "body": [
+      "# 320x200, 16 colours on every pixel: C64 Ultimate / Ultimate 64 Elite-II at 64 MHz",
+      "# \\$1000-\\$BFFF is the picture: the main program stays below \\$1000, the subs go to \\$C000",
+      "upic load \"${1:picture.upic}\"",
+      "",
+      "var ${2:key} = 0",
+      "",
+      "upic on",
+      "if upic() then",
+      "  while ${2:key} = 0",
+      "    upic show              # every frame, or the picture flickers",
+      "    call ${3:each_frame}()",
+      "    ${2:key} = inkey()",
+      "  wend",
+      "  upic off",
+      "else",
+      "  print \"this picture needs 64 mhz\"",
+      "end",
+      "",
+      "sub ${3:each_frame}()",
+      "  $0",
+      "end"
+    ],
+    "description": "Show a UPIC picture (.upic) on a C64 Ultimate at 64 MHz: upic load / on / show / off, upic() — UB 1.7.0"
+  },
+  "UPIC load (C64 Ultimate)": {
+    "prefix": "upicload",
+    "body": ["upic load \"${1:picture.upic}\""],
+    "description": "Put a UPIC picture into the program at compile time ($1000-$BFFF, one per program) — UB 1.7.0"
+  },
+  "UPIC on (C64 Ultimate)": {
+    "prefix": "upicon",
+    "body": ["upic on"],
+    "description": "Send the picture's colours, switch to 64 MHz, text screen off; upic() = 1 when it worked — UB 1.7.0"
+  },
+  "UPIC show (C64 Ultimate)": {
+    "prefix": "upicshow",
+    "body": ["upic show"],
+    "description": "Draw one frame of the UPIC picture; call it every frame — UB 1.7.0"
+  },
+  "UPIC off (C64 Ultimate)": {
+    "prefix": "upicoff",
+    "body": ["upic off"],
+    "description": "Back to 1 MHz and the text screen — UB 1.7.0"
   },
   "Turbo check (U64)": {
     "prefix": "turbo",
