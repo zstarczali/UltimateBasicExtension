@@ -45,8 +45,8 @@ Language support for **Ultimate Basic** (`.ub`), a modern BASIC-like language th
 
 ## Features
 
-- **Syntax highlighting** — keywords, types, C64-specific statements, numbers (decimal, hex `$D020`, binary `%1010`), comments (`#`, `rem`, QBasic `'`), QBasic-style `DIM … AS`, `FUNCTION`, `ELSEIF`, `DO … LOOP`, `WHILE … WEND`, `SELECT CASE`, `LEFT$`/`RIGHT$`/`MID$`, `<>`; floating-point literals (`2.5`, `.5`, `1E6`), `^`, `SQR`/`TAN`/`ATN`/`EXP`/`LOG`/`FIX`/`CINT`/`CSNG`/`CDBL`, `PRINT USING`, `option basic print` / `option strings`, `TYPE … END TYPE` with `STRING * n` fields and `AS TypeName` struct parameters
-- **230+ code snippets** — `if`, `for`, `while`, `repeat`, `sub`, `fn`, `select`, `sprdef`, `chardef`, `mainloop`, `bitmapskel` and more
+- **Syntax highlighting** — keywords, types, C64-specific statements, numbers (decimal, hex `$D020`, binary `%1010`), comments (`#`, `rem`, QBasic `'`), QBasic-style `DIM … AS`, `FUNCTION`, `ELSEIF`, `DO … LOOP`, `WHILE … WEND`, `SELECT CASE`, `LEFT$`/`RIGHT$`/`MID$`, `<>`; floating-point literals (`2.5`, `.5`, `1E6`), `^`, `SQR`/`TAN`/`ATN`/`EXP`/`LOG`/`FIX`/`CINT`/`CSNG`/`CDBL`, `PRINT USING`, `option basic print` / `strings` / `explicit` / `recursion` / `integer`, `global.name`, `DIM SHARED`, `name$` variables, `true` / `false`, `0xFF` / `&HFF` / `&B101`, `INSTR`/`UCASE$`/`LCASE$`/`HEX$`/`INKEY$`, `TYPE … END TYPE` with `STRING * n` fields and `AS TypeName` struct parameters
+- **250+ code snippets** — `if`, `for`, `while`, `repeat`, `sub`, `fn`, `select`, `sprdef`, `chardef`, `mainloop`, `bitmapskel` and more
 - **Auto-indent** — smart indentation for `if/end`, `for/next`, `sub/end`, `sprdef/end`, `while/end`, `repeat/until` blocks, plus QBasic `IF … ELSEIF … END IF`, `FUNCTION`/`SUB … END`, `DO … LOOP [UNTIL|WHILE]`, `WHILE … WEND`, `SELECT CASE … END SELECT`, `TYPE … ENDTYPE` / `END TYPE`
 - **Build & Run commands** — compile and launch directly in VICE with a single command
 - **Context menu** — right-click any `.ub` file for quick access to Build / Build & Run
@@ -132,6 +132,14 @@ Access via `Ctrl+Shift+P` → `Ultimate Basic: ...` or by **right-clicking** a `
 | `palette`, `palettec`, `palettergb`, `palettereset` | Ultimate 64 palette: from a `.vpl` / `.gpl` / `.act` file, one colour `$RRGGBB`, one colour from `r, g, b`, back to the menu's palette — 1.6.7 |
 | `let` | another spelling of `var` — 1.6.9 |
 | `upic`, `upicload`, `upicon`, `upicshow`, `upicoff` | UPIC picture (320×200, 16 colours on every pixel) on a C64 Ultimate at 64 MHz: whole program, single commands — 1.7.0 |
+| `restore`, `swap`, `locate`, `ongoto`, `ongosub` | `data` pointer to the start, exchange two variables, cursor (row, column), jump / call by number — 1.8.0 |
+| `varb`, `fort`, `selectr`, `fns` | `bool` variable, `for` with a typed counter, `select` with lists / ranges / comparisons, function with a string result — 1.8.0 |
+| `instr`, `ucase`, `lcase`, `hexs`, `inkeys` | `instr()`, `ucase$()`, `lcase$()`, `hex$()`, `inkey$` — 1.8.0 |
+| `optexp`, `optrec` | `option explicit`, `option recursion` — 1.7.1 |
+| `optint` | `option integer`: 16-bit signed numbers by default — 1.8.0 |
+| `global` | `global.name`: the program's variable inside a `sub` / `fn` — 1.8.0 |
+| `structvar`, `dimstruct` | struct variables: `var p: TName`, `DIM p AS TName` — 1.8.0 |
+| `strlen` | `var name: string * 20` — 1.8.0 |
 | `typeq`, `typefield`, `substruct` | QBasic `TYPE … END TYPE` (defaults, `STRING * n`), struct field with default, `SUB s(p AS TName)` struct parameter |
 | `break`, `conti` | exit loop / skip to next iteration |
 | `label`, `goto` | label definition / jump |

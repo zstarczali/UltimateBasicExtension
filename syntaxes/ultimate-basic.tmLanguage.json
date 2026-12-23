@@ -7,10 +7,12 @@
     { "include": "#print-hash" },
     { "include": "#comments" },
     { "include": "#strings" },
+    { "include": "#declared-names" },
     { "include": "#numbers" },
     { "include": "#directives" },
     { "include": "#as-types" },
     { "include": "#string-dollar-functions" },
+    { "include": "#statement-words" },
     { "include": "#keywords-control" },
     { "include": "#keywords-declaration" },
     { "include": "#keywords-c64" },
@@ -48,13 +50,70 @@
         }
       ]
     },
+    "declared-names": {
+      "patterns": [
+        {
+          "comment": "most keywords can be names (UB 1.8.0): `var line`, `const max`",
+          "match": "(?i)\\b(var|let|dim|const)\\s+(?!shared\\s+[A-Za-z_])([A-Za-z_][A-Za-z0-9_]*\\$?)",
+          "captures": {
+            "1": { "name": "keyword.other.declaration.ub" },
+            "2": { "name": "variable.other.ub" }
+          }
+        }
+      ]
+    },
+    "statement-words": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(reu)\\s+(stash|fetch|swap)\\b",
+          "captures": {
+            "1": { "name": "support.function.c64.reu.ub" },
+            "2": { "name": "constant.language.c64.modifier.ub" }
+          }
+        },
+        {
+          "name": "keyword.other.data.ub",
+          "match": "(?i)\\brestore\\b(?!\\s*[=(\\[.])"
+        },
+        {
+          "name": "keyword.control.ub",
+          "match": "(?i)\\bswap(?=\\s+[A-Za-z_])"
+        },
+        {
+          "name": "support.function.c64.output.ub",
+          "match": "(?i)\\blocate(?=\\s+[A-Za-z0-9_$%&(])"
+        },
+        {
+          "name": "support.function.c64.output.ub",
+          "match": "\\?"
+        },
+        {
+          "name": "constant.language.boolean.ub",
+          "match": "(?i)\\b(true|false)\\b"
+        }
+      ]
+    },
     "directives": {
       "patterns": [
         {
-          "match": "(?i)^\\s*(option)\\s+(basic\\s+print|strings)\\b",
+          "match": "(?i)^\\s*(option)\\s+(basic\\s+print|strings|explicit|recursion|integer)\\b",
           "captures": {
             "1": { "name": "keyword.other.directive.option.ub" },
             "2": { "name": "keyword.other.directive.option.ub" }
+          }
+        },
+        {
+          "match": "(?i)\\b(global)\\s*(\\.)(?=\\s*[A-Za-z_])",
+          "captures": {
+            "1": { "name": "storage.modifier.global.ub" },
+            "2": { "name": "punctuation.accessor.ub" }
+          }
+        },
+        {
+          "match": "(?i)(?:^\\s*|\\b(dim)\\s+)(shared)(?=\\s+[A-Za-z_])",
+          "captures": {
+            "1": { "name": "keyword.other.declaration.ub" },
+            "2": { "name": "storage.modifier.shared.ub" }
           }
         },
         {
@@ -80,7 +139,7 @@
     "as-types": {
       "patterns": [
         {
-          "match": "(?i)\\b(as)\\s+(byte|int|integer|word|single|double|float|string)\\b",
+          "match": "(?i)\\b(as)\\s+(byte|bool|boolean|int|integer|word|single|double|float|string)\\b",
           "captures": {
             "1": { "name": "keyword.other.declaration.as.ub" },
             "2": { "name": "storage.type.ub" }
@@ -118,7 +177,15 @@
       "patterns": [
         {
           "name": "support.function.builtin.string.ub",
-          "match": "(?i)\\b(left\\$|right\\$|mid\\$)"
+          "match": "(?i)\\b(left|right|mid|chr|str|ucase|lcase|hex|inkey)\\$(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.builtin.io.ub",
+          "match": "(?i)\\binkey\\$"
+        },
+        {
+          "name": "variable.other.string.ub",
+          "match": "[A-Za-z_][A-Za-z0-9_]*\\$(?![A-Za-z0-9_])"
         }
       ]
     },
@@ -130,6 +197,14 @@
     },
     "numbers": {
       "patterns": [
+        {
+          "name": "constant.numeric.hex.ub",
+          "match": "(?i)(\\b0x|&h)[0-9a-f]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.ub",
+          "match": "(?i)&b[01]+\\b"
+        },
         {
           "name": "constant.numeric.hex.ub",
           "match": "\\$[0-9A-Fa-f]+"
@@ -152,7 +227,7 @@
       "patterns": [
         {
           "name": "keyword.control.ub",
-          "match": "(?i)\\b(if|then|else|end|endtype|for|to|step|next|while|loop|times|break|continue|goto|gosub|label|sub|fn|call|return|repeat|until|select|case|inc|dec|onerr|type|tune|function|elseif|do|wend)\\b"
+          "match": "(?i)\\b(if|then|else|end|endtype|for|to|step|next|while|loop|times|break|continue|goto|gosub|label|sub|fn|call|return|repeat|until|select|case|inc|dec|onerr|type|tune|function|elseif|do|wend|endif|endselect|endwhile|endsub|endfn|endfunction)\\b"
         },
         {
           "name": "keyword.control.exit.ub",
@@ -280,7 +355,7 @@
         },
         {
           "name": "support.function.builtin.string.ub",
-          "match": "(?i)\\b(chr\\$|str\\$|len|asc|hex|bin|str_to_int)\\s*(?=\\()"
+          "match": "(?i)\\b(len|instr|asc|hex|bin|str_to_int)\\s*(?=\\()"
         },
         {
           "name": "support.function.builtin.sprite.ub",
@@ -324,7 +399,7 @@
       "patterns": [
         {
           "name": "storage.type.ub",
-          "match": "(?i)\\b(int|byte|integer|single|word|float|string|array|array_word)\\b"
+          "match": "(?i)\\b(int|byte|bool|boolean|integer|single|double|word|float|string|array|array_word)\\b"
         }
       ]
     },
