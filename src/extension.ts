@@ -408,8 +408,8 @@ function stripTrailingComment(raw: string): string {
  */
 type BlockKind = 'generic' | 'select' | 'case_body' | 'do';
 
-/** One-line QBasic loop: `do while c : … : loop`, `while c : … : wend` */
-const ONE_LINE_LOOP = /:\s*(loop(\s+(while|until)\b.*)?|wend|end)\s*$/i;
+/** One-line block: `do while c : … : loop`, `while c : … : wend`, `for … : … : next i`, `sub s() : … : end sub` */
+const ONE_LINE_BLOCK = /:\s*(loop(\s+(while|until)\b.*)?|wend|next(\s+[\w\s,]*)?|until\b.*|end(\s*(if|select|while|for|loop|sub|fn|function))?)\s*$/i;
 
 class UbFormatter implements vscode.DocumentFormattingEditProvider {
     provideDocumentFormattingEdits(
@@ -441,7 +441,7 @@ class UbFormatter implements vscode.DocumentFormattingEditProvider {
 
             // Classify the line
             // `case N:` or bare `else:` (inside select) — both close previous case body and open a new one
-            const isCase  = /^case\b/i.test(low) || /^else\s*:\s*$/.test(low);
+            const isCase  = /^case\b/i.test(low) || /^else\s*:\s*$/.test(low) || (top() === 'case_body' && /^else\b/.test(low));
             // plain `else` (without colon) — belongs to if/then
             const isElse  = /^else\b/i.test(low) && !isCase;
             // QBasic `elseif … then` — closes the previous branch, opens the next
@@ -451,7 +451,7 @@ class UbFormatter implements vscode.DocumentFormattingEditProvider {
             // inside a `do` block a bare `loop` / `loop while|until c` closes it
             // (elsewhere `loop` / `loop N` still opens an Ultimate Basic loop)
             const isLoopClose = top() === 'do' && /^loop(\s+(while|until)\b.*)?$/i.test(low);
-            const isEnd   = /^(end\b|endtype\b)/i.test(low);
+            const isEnd   = /^end(type|if|select|while|sub|fn|function)?\b/i.test(low);
             const isNext  = /^next\b/i.test(low);
             const isUntil = /^until\b/i.test(low);
             const isBrace = low === '}';
@@ -471,7 +471,11 @@ class UbFormatter implements vscode.DocumentFormattingEditProvider {
                 if (top() === 'case_body') { level = Math.max(0, level - 1); stack.pop(); }
                 level = Math.max(0, level - 1); stack.pop();
 
-            } else if (isNext || isUntil || isBrace || isWend || isLoopClose) {
+            } else if (isNext) {
+                // `next j, i` closes one loop per name
+                for (const _ of low.split(':')[0].split(',')) { level = Math.max(0, level - 1); stack.pop(); }
+
+            } else if (isUntil || isBrace || isWend || isLoopClose) {
                 level = Math.max(0, level - 1); stack.pop();
             }
 
@@ -496,10 +500,10 @@ class UbFormatter implements vscode.DocumentFormattingEditProvider {
                 // already closed above
 
             } else if (/^do\b/i.test(low)) {
-                if (!ONE_LINE_LOOP.test(code)) { level++; stack.push('do'); }
+                if (!ONE_LINE_BLOCK.test(code)) { level++; stack.push('do'); }
 
-            } else if (/^while\b/i.test(low) && ONE_LINE_LOOP.test(code)) {
-                // one-line `while c : … : wend` — nothing to open
+            } else if (/^(for|while|loop|times|sub|fn|function|repeat|select)\b/i.test(low) && ONE_LINE_BLOCK.test(code)) {
+                // closed on the same line — nothing to open
 
             } else if (/^select\b/i.test(low)) {
                 level++; stack.push('select');

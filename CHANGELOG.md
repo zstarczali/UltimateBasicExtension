@@ -3,6 +3,27 @@
 All notable changes to the Ultimate Basic extension are listed here. The compiler versions in brackets
 (e.g. *UB 1.6.3*) are the Ultimate Basic releases whose language elements the extension follows.
 
+## [0.5.0] — 2026-12-23
+
+*UB 1.7.1 – 1.8.0*: BASIC spellings, string functions, keywords as names, local variables, struct variables.
+
+### Added
+- Highlighting: `restore`, `swap`, `locate`, `?`, `true` / `false`, `bool` / `boolean`, `name$` variables,
+  `0xFF` / `&HFF` / `&B101` numbers, `endif` / `endselect` / `endwhile` / `endsub` / `endfn` / `endfunction`,
+  `instr`, `ucase$`, `lcase$`, `hex$`, `inkey$`, `option explicit`, `option recursion`.
+- Highlighting: `option integer`, `global.name`, `dim shared` / `shared`.
+- A keyword that is declared as a name (`var line = 10`) is coloured as a variable in its declaration.
+- Snippets `restore`, `swap`, `locate`, `ongoto`, `ongosub`, `varb`, `fort`, `selectr`, `fns`, `instr`, `ucase`,
+  `lcase`, `hexs`, `inkeys`, `optexp`, `optrec`, `optint`, `global`, `structvar`, `dimstruct`, `strlen`.
+
+### Changed
+- The `bye` snippet's description: the screen is kept since UB 1.8.0.
+
+### Fixed
+- Auto-indent after `for …`, `while …`, `sub …`, `fn …`, `select …`, `loop n`, `sprdef n` (only the bare words matched).
+- Formatter: one-line `for … : … : next` and `sub … : … : end sub` no longer indent the following lines,
+  `next j, i` closes both loops, the joined endings (`endif` …) close their block, `else: statement` in a `select`.
+
 ## [0.4.7] — 2026-12-19
 
 *UB 1.7.0*: checked against the released 1.7.0 compiler (tag `1.7.0`); every keyword and built-in function it

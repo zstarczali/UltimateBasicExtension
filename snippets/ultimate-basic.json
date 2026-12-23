@@ -733,7 +733,7 @@
   "Bye (exit to BASIC)": {
     "prefix": "bye",
     "body": ["bye"],
-    "description": "Clean exit: JSR $E544, clear STOP flag, RTS to BASIC"
+    "description": "Clean exit to BASIC; the screen is kept (write cls first to clear it)"
   },
   "Abs": {
     "prefix": "abs",
@@ -1607,5 +1607,168 @@
       "${1:heal}(${6:e}[${7:i}])"
     ],
     "description": "Struct parameter (by reference): p.field reads / writes the passed array element"
+  },
+  "Restore data pointer": {
+    "prefix": "restore",
+    "body": [
+      "restore"
+    ],
+    "description": "The next read starts at the first data value again — UB 1.8.0"
+  },
+  "Swap variables": {
+    "prefix": "swap",
+    "body": [
+      "swap ${1:a}, ${2:b}"
+    ],
+    "description": "Exchange two variables, elements or fields — UB 1.8.0"
+  },
+  "Locate": {
+    "prefix": "locate",
+    "body": [
+      "locate ${1:row}, ${2:column}"
+    ],
+    "description": "Move the cursor: row first, then column (cursor takes column, row) — UB 1.8.0"
+  },
+  "On goto": {
+    "prefix": "ongoto",
+    "body": [
+      "on ${1:x} goto ${2:first}, ${3:second}"
+    ],
+    "description": "Jump to the x-th label (1 = first) — UB 1.8.0"
+  },
+  "On gosub": {
+    "prefix": "ongosub",
+    "body": [
+      "on ${1:x} gosub ${2:first}, ${3:second}"
+    ],
+    "description": "Call the x-th label (1 = first) — UB 1.8.0"
+  },
+  "Bool variable": {
+    "prefix": "varb",
+    "body": [
+      "var ${1:ok}: bool = ${2|true,false|}"
+    ],
+    "description": "Boolean variable (a byte, 1 / 0) — UB 1.8.0"
+  },
+  "Typed for loop": {
+    "prefix": "fort",
+    "body": [
+      "for ${1:i}: ${2|word,integer,byte,double|} = ${3:0} to ${4:999}",
+      "  ${5:# body}",
+      "next"
+    ],
+    "description": "for with a typed counter — UB 1.8.0"
+  },
+  "Select with ranges": {
+    "prefix": "selectr",
+    "body": [
+      "select ${1:x}",
+      "  case ${2:1, 2}:",
+      "    ${3:# several values}",
+      "  case ${4:5 to 9}:",
+      "    ${5:# a range}",
+      "  case is ${6:> 9}:",
+      "    ${7:# a comparison}",
+      "  case else:",
+      "    ${8:# default}",
+      "end select"
+    ],
+    "description": "select / case with lists, ranges and comparisons; 16-bit and string values work, too — UB 1.8.0"
+  },
+  "String function": {
+    "prefix": "fns",
+    "body": [
+      "fn ${1:stars}(${2:n}): string",
+      "  var r$$ = \"\"",
+      "  ${3:for k = 1 to n : r$$ += \"*\" : next}",
+      "  return r$$",
+      "end"
+    ],
+    "description": "Function with a string result — UB 1.8.0"
+  },
+  "Instr": {
+    "prefix": "instr",
+    "body": [
+      "instr(${1:text$$}, ${2:\"find\"})"
+    ],
+    "description": "Position of a text in another (1 = first character, 0 = not found) — UB 1.8.0"
+  },
+  "UCASE$": {
+    "prefix": "ucase",
+    "body": [
+      "ucase$$(${1:s$$})"
+    ],
+    "description": "Text in upper case — UB 1.8.0"
+  },
+  "LCASE$": {
+    "prefix": "lcase",
+    "body": [
+      "lcase$$(${1:s$$})"
+    ],
+    "description": "Text in lower case — UB 1.8.0"
+  },
+  "HEX$": {
+    "prefix": "hexs",
+    "body": [
+      "hex$$(${1:n})"
+    ],
+    "description": "Number as hexadecimal text, 16-bit too — UB 1.8.0"
+  },
+  "INKEY$": {
+    "prefix": "inkeys",
+    "body": [
+      "${1:k$$} = inkey$$"
+    ],
+    "description": "Pressed key as text, \"\" when none — UB 1.8.0"
+  },
+  "OPTION EXPLICIT": {
+    "prefix": "optexp",
+    "body": [
+      "option explicit"
+    ],
+    "description": "Every declaration needs a type (same as --explicit) — UB 1.7.1"
+  },
+  "OPTION RECURSION": {
+    "prefix": "optrec",
+    "body": [
+      "option recursion"
+    ],
+    "description": "Routines may call themselves — UB 1.7.1"
+  },
+  "OPTION INTEGER": {
+    "prefix": "optint",
+    "body": [
+      "option integer"
+    ],
+    "description": "Numbers without a type are signed 16-bit — UB 1.8.0"
+  },
+  "Global variable in a routine": {
+    "prefix": "global",
+    "body": [
+      "global.${1:score} = ${2:0}"
+    ],
+    "description": "The main program's variable, where the routine has its own of the same name — UB 1.8.0"
+  },
+  "Struct variable": {
+    "prefix": "structvar",
+    "body": [
+      "var ${1:p}: ${2:TName}",
+      "${1:p}.${3:field} = ${4:value}"
+    ],
+    "description": "One struct without an array; p = q copies all fields — UB 1.8.0"
+  },
+  "Struct variable (DIM)": {
+    "prefix": "dimstruct",
+    "body": [
+      "DIM ${1:p} AS ${2:TName}, ${3:items}(${4:9}) AS ${2:TName}"
+    ],
+    "description": "Struct variable and struct array, QBasic style — UB 1.8.0"
+  },
+  "String with a length": {
+    "prefix": "strlen",
+    "body": [
+      "var ${1:name}: string * ${2:20} = \"${3}\""
+    ],
+    "description": "String variable of up to n characters (1-254) — UB 1.8.0"
   }
 }
